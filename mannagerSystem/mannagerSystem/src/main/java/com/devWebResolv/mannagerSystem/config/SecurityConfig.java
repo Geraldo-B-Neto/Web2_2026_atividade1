@@ -36,7 +36,7 @@ public class SecurityConfig {
            
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 
-                .requestMatchers("/user/**", "/dashboard/**", "/projetos/**", "/tecnologias/**").hasAnyRole("USER", "ADMIN")
+                .requestMatchers("/user/**", "/dashboard/**", "/projetos/**", "/tecnologias/**", "/tarefas/**").hasAnyRole("USER", "ADMIN")
 
                 .anyRequest().authenticated()
             )
