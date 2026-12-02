@@ -54,6 +54,9 @@ public class Projeto implements Serializable {
     @OneToMany(mappedBy = "projeto", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Tarefa> tarefas = new ArrayList<>();
 
+    @OneToMany(mappedBy = "projeto", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Fatura> faturas = new ArrayList<>();
+
     public Projeto() {
     }
 
@@ -156,6 +159,24 @@ public class Projeto implements Serializable {
     public void removerTarefa(Tarefa tarefa) {
         this.tarefas.remove(tarefa);
         tarefa.setProjeto(null);
+    }
+
+    public List<Fatura> getFaturas() {
+        return faturas;
+    }
+
+    public void setFaturas(List<Fatura> faturas) {
+        this.faturas = faturas;
+    }
+
+    public void adicionarFatura(Fatura fatura) {
+        this.faturas.add(fatura);
+        fatura.setProjeto(this);
+    }
+
+    public void removerFatura(Fatura fatura) {
+        this.faturas.remove(fatura);
+        fatura.setProjeto(null);
     }
 
     @Override
