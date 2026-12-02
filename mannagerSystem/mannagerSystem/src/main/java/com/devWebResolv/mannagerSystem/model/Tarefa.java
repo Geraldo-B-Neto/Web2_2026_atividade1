@@ -2,6 +2,10 @@ package com.devWebResolv.mannagerSystem.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import org.springframework.format.annotation.DateTimeFormat;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -16,19 +20,25 @@ public class Tarefa implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O título da tarefa é obrigatório.")
+    @Size(min = 3, max = 150, message = "O título deve ter entre 3 e 150 caracteres.")
     @Column(nullable = false, length = 150)
     private String titulo;
 
+    @Size(max = 2000, message = "A descrição deve ter no máximo 2000 caracteres.")
     @Column(columnDefinition = "TEXT")
     private String descricao;
 
+    @NotNull(message = "O status da tarefa é obrigatório.")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private StatusTarefa status = StatusTarefa.PENDENTE;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @Column(name = "data_entrega")
     private LocalDate dataEntrega;
 
+    @NotNull(message = "É obrigatório selecionar um projeto.")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "projeto_id", nullable = false)
     @JsonIgnore

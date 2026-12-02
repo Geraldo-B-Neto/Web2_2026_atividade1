@@ -79,46 +79,56 @@
                             <a th:href="@{/projetos/novo}" class="alert-link">Cadastrar Projeto</a>
                         </div>
 
-                        <form th:action="@{/tarefas/salvar}" th:object="${tarefa}" method="post">
+                        <form th:action="@{/tarefas/salvar}" th:object="${tarefa}" method="post" novalidate>
                             
                             <input type="hidden" th:field="*{id}" />
 
                             <div class="mb-3">
                                 <label for="titulo" class="form-label fw-semibold">Título da Tarefa <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="titulo" th:field="*{titulo}" 
+                                       th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'"
                                        placeholder="Ex: Implementar autenticação JWT" required maxlength="150" />
-                                <div class="form-text">Informe um título objetivo para a tarefa.</div>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                                <div class="form-text">Informe um título objetivo para a tarefa (mínimo 3 caracteres).</div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="projetoId" class="form-label fw-semibold">Projeto Vinculado <span class="text-danger">*</span></label>
-                                <select class="form-select" id="projetoId" th:field="*{projeto.id}" required>
+                                <select class="form-select" id="projetoId" th:field="*{projeto}" 
+                                        th:classappend="${#fields.hasErrors('projeto')} ? 'is-invalid'" required>
                                     <option value="">Selecione um projeto...</option>
                                     <option th:each="proj : ${projetos}" 
                                             th:value="${proj.id}" 
                                             th:text="${proj.titulo}">Projeto</option>
                                 </select>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('projeto')}" th:errors="*{projeto}"></div>
                             </div>
 
                             <div class="mb-3">
                                 <label for="descricao" class="form-label fw-semibold">Descrição</label>
                                 <textarea class="form-control" id="descricao" th:field="*{descricao}" rows="4" 
-                                          placeholder="Descreva os detalhes, critérios de aceite ou observações da tarefa..."></textarea>
+                                          th:classappend="${#fields.hasErrors('descricao')} ? 'is-invalid'"
+                                          placeholder="Descreva os detalhes, critérios de aceite ou observações da tarefa..." maxlength="2000"></textarea>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></div>
                             </div>
 
                             <div class="row">
                                 <div class="col-md-6 mb-4">
                                     <label for="status" class="form-label fw-semibold">Status da Tarefa <span class="text-danger">*</span></label>
-                                    <select class="form-select" id="status" th:field="*{status}" required>
+                                    <select class="form-select" id="status" th:field="*{status}" 
+                                            th:classappend="${#fields.hasErrors('status')} ? 'is-invalid'" required>
                                         <option th:each="st : ${statusList}" 
                                                 th:value="${st}" 
                                                 th:text="${st.descricao}">Status</option>
                                     </select>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
                                 </div>
 
                                 <div class="col-md-6 mb-4">
                                     <label for="dataEntrega" class="form-label fw-semibold">Data de Entrega</label>
-                                    <input type="date" class="form-control" id="dataEntrega" th:field="*{dataEntrega}" />
+                                    <input type="date" class="form-control" id="dataEntrega" th:field="*{dataEntrega}" 
+                                           th:classappend="${#fields.hasErrors('dataEntrega')} ? 'is-invalid'" />
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('dataEntrega')}" th:errors="*{dataEntrega}"></div>
                                 </div>
                             </div>
 

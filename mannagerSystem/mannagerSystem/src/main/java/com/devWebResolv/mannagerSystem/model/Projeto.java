@@ -1,6 +1,8 @@
 package com.devWebResolv.mannagerSystem.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import org.springframework.format.annotation.DateTimeFormat;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -19,19 +21,25 @@ public class Projeto implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O título do projeto é obrigatório.")
+    @Size(min = 3, max = 150, message = "O título deve ter entre 3 e 150 caracteres.")
     @Column(nullable = false, length = 150)
     private String titulo;
 
+    @Size(max = 2000, message = "A descrição deve ter no máximo 2000 caracteres.")
     @Column(columnDefinition = "TEXT")
     private String descricao;
 
+    @NotNull(message = "O status do projeto é obrigatório.")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private StatusProjeto status;
 
+    @PositiveOrZero(message = "O orçamento deve ser um valor maior ou igual a zero.")
     @Column
     private Double orcamento;
 
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @Column(name = "data_previsao_entrega")
     private LocalDate dataPrevisaoEntrega;
 

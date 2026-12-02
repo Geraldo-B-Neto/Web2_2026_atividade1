@@ -4,8 +4,10 @@ import com.devWebResolv.mannagerSystem.model.Projeto;
 import com.devWebResolv.mannagerSystem.model.StatusProjeto;
 import com.devWebResolv.mannagerSystem.service.ProjetoService;
 import com.devWebResolv.mannagerSystem.service.TecnologiaService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -39,9 +41,17 @@ public class ProjetoController {
     }
 
     @PostMapping("/salvar")
-    public String salvar(@ModelAttribute("projeto") Projeto projeto, 
-                         RedirectAttributes redirectAttributes, 
+    public String salvar(@Valid @ModelAttribute("projeto") Projeto projeto,
+                         BindingResult bindingResult,
+                         RedirectAttributes redirectAttributes,
                          Model model) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("mensagemErro", "Corrija os erros destacados no formulário antes de salvar.");
+            model.addAttribute("statusList", StatusProjeto.values());
+            model.addAttribute("todasTecnologias", tecnologiaService.listarTodas());
+            return "projeto/create";
+        }
+
         try {
             if (projeto.getTecnologias() == null) {
                 projeto.setTecnologias(new HashSet<>());

@@ -1,12 +1,13 @@
 package com.devWebResolv.mannagerSystem.controller;
 
-import com.devWebResolv.mannagerSystem.model.Projeto;
 import com.devWebResolv.mannagerSystem.model.StatusTarefa;
 import com.devWebResolv.mannagerSystem.model.Tarefa;
 import com.devWebResolv.mannagerSystem.service.ProjetoService;
 import com.devWebResolv.mannagerSystem.service.TarefaService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -42,9 +43,7 @@ public class TarefaController {
                                            Model model) {
         Tarefa tarefa = new Tarefa();
         if (projetoId != null) {
-            Projeto projeto = new Projeto();
-            projeto.setId(projetoId);
-            tarefa.setProjeto(projeto);
+            projetoService.buscarPorId(projetoId).ifPresent(tarefa::setProjeto);
         }
         model.addAttribute("tarefa", tarefa);
         model.addAttribute("projetos", projetoService.listarTodos());
@@ -53,9 +52,21 @@ public class TarefaController {
     }
 
     @PostMapping("/salvar")
-    public String salvar(@ModelAttribute("tarefa") Tarefa tarefa,
+    public String salvar(@Valid @ModelAttribute("tarefa") Tarefa tarefa,
+                         BindingResult bindingResult,
                          RedirectAttributes redirectAttributes,
                          Model model) {
+        if (tarefa.getProjeto() != null && tarefa.getProjeto().getId() == null && !bindingResult.hasFieldErrors("projeto")) {
+            bindingResult.rejectValue("projeto", "NotNull.tarefa.projeto", "É obrigatório selecionar um projeto.");
+        }
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("mensagemErro", "Corrija os erros destacados no formulário antes de salvar.");
+            model.addAttribute("projetos", projetoService.listarTodos());
+            model.addAttribute("statusList", StatusTarefa.values());
+            return "tarefa/create";
+        }
+
         try {
             tarefaService.salvar(tarefa);
             redirectAttributes.addFlashAttribute("mensagemSucesso", "Tarefa salva com sucesso!");

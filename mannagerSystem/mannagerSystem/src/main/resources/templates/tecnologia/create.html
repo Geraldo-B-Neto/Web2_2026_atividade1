@@ -74,22 +74,26 @@
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
 
-                        <form th:action="@{/tecnologias/salvar}" th:object="${tecnologia}" method="post">
+                        <form th:action="@{/tecnologias/salvar}" th:object="${tecnologia}" method="post" novalidate>
                             
                             <input type="hidden" th:field="*{id}" />
 
                             <div class="mb-3">
                                 <label for="nome" class="form-label fw-semibold">Nome da Tecnologia <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="nome" th:field="*{nome}" 
+                                       th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
                                        placeholder="Ex: React, Java, Spring Boot, PostgreSQL" required maxlength="100" />
-                                <div class="form-text">O nome deve ser único e identificar claramente a tecnologia.</div>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+                                <div class="form-text">O nome deve ser único e ter entre 2 e 100 caracteres.</div>
                             </div>
 
                             <div class="mb-4">
                                 <label for="categoria" class="form-label fw-semibold">Categoria</label>
                                 <input type="text" class="form-control" id="categoria" th:field="*{categoria}" 
+                                       th:classappend="${#fields.hasErrors('categoria')} ? 'is-invalid'"
                                        placeholder="Ex: Frontend, Backend, Banco de Dados, DevOps, Mobile" maxlength="100"
                                        list="categoriaSugestoes" />
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></div>
                                 <datalist id="categoriaSugestoes">
                                     <option value="Frontend">
                                     <option value="Backend">
@@ -98,7 +102,7 @@
                                     <option value="Mobile">
                                     <option value="Testes / QA">
                                 </datalist>
-                                <div class="form-text">Classificação opcional da tecnologia.</div>
+                                <div class="form-text">Classificação opcional da tecnologia (máximo 100 caracteres).</div>
                             </div>
 
                             <div class="d-flex justify-content-end gap-2 border-top pt-3">

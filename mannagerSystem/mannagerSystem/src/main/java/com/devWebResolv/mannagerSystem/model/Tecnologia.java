@@ -2,6 +2,8 @@ package com.devWebResolv.mannagerSystem.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
@@ -17,9 +19,12 @@ public class Tecnologia implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O nome da tecnologia é obrigatório.")
+    @Size(min = 2, max = 100, message = "O nome deve ter entre 2 e 100 caracteres.")
     @Column(nullable = false, unique = true, length = 100)
     private String nome;
 
+    @Size(max = 100, message = "A categoria deve ter no máximo 100 caracteres.")
     @Column(length = 100)
     private String categoria;
 
